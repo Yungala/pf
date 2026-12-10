@@ -7,7 +7,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#0c0c14">
   <style>:root{color-scheme:dark}html,body{background:#0c0c14}</style>
-  <title>Yun:min · Portfoilo </title>
+  <title>Yun:min · Portfolio</title>
   <link rel="stylesheet" href="reset.css">
   <link rel="stylesheet" href="style.css">
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
@@ -582,6 +582,33 @@
       .hero-right { gap: 18px; font-size: 13px; }
       .hero-eyebrow::before, .hero-eyebrow::after { width: 18px; }
     }
+
+    /* ── 텍스트 블록 좌우 여백 (portfolio 마진 제거로 화면 끝에 붙던 문제) ── */
+    portfolio .small_title,
+    div.contents_index_info,
+    div.life .tags,
+    .footer f8 {
+      padding-left: 48px;
+      padding-right: 48px;
+      box-sizing: border-box;
+    }
+    @media (max-width: 900px) {
+      portfolio .small_title,
+      div.contents_index_info,
+      div.life .tags,
+      .footer f8 {
+        padding-left: 24px;
+        padding-right: 24px;
+      }
+    }
+    @media (max-width: 600px) {
+      /* 카테고리 필터가 오른쪽으로 잘리지 않도록 */
+      div.contents_index_info {
+        justify-content: flex-start;
+        flex-wrap: wrap;
+        gap: 12px 24px;
+      }
+    }
   </style>
   <style id="ui-button-tokens">
     /* ---- BUTTON DESIGN SYSTEM (one place to rule them all) ---- */
@@ -602,7 +629,7 @@
   <script src="ui-button.js" defer></script>
 </head>
 
-<body>
+<body class="lower-dark">
   <!-- Page-transition curtain (slides in from right, off to left) -->
   <div class="page-curtain" id="pageCurtain" aria-hidden="true">
     <div class="pc-layer pc-1"></div>
